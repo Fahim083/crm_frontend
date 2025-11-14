@@ -1,0 +1,114 @@
+Structure description for crm_frontend/src
+
+Overview:
+A clear, modular frontend layout designed for a CRM application. Separate UI, state, API, and utilities to keep components small and testable.
+
+Directory tree (top-level under src):
+
+src/
+
+    Assets/                   # images, fonts, static SVGs
+
+
+    Components/               # Reusable global UI components such as buttons, inputs, modals, 
+                                and other presentational elements that can be shared across 
+                                multiple pages and features throughout the application.
+
+        Buttons/              # Smallest shared UI primitives — base button components 
+                                (PrimaryButton, SecondaryButton, IconButton, etc.) used 
+                                across the entire application.
+
+        Forms/                # Form fields and validation wrappers — reusable inputs
+                                (text , fields, selects, checkboxes) along with validation logic
+                                or wrappers that can be used across multiple pages.
+
+
+    Pages/                    # page-level components (Dashboard, Profile, login, Settings)
+
+        Homepage/             # Contains all local components, hooks, files, context, layout, and
+                                middleware specific to the homepage.
+                           
+            PageComponents/   # Contains all local Components for this parent folder that cannot 
+                                be shared with other pages.
+
+            PageContexts/     # Contains all local Contexts for this parent folder that cannot
+                                be shared with other pages
+
+            PageLayout/       # Contains all local Layouts for this parent folder that cannot
+                                be shared with other pages
+
+            PageHooks/        # Contains all local Hooks for this parent folder that cannot
+                                be shared with other pages
+
+            PageMiddleware/   # Contains all local Middleware for this parent folder that cannot
+                                be shared with other pages 
+
+            HomePage.jsx      # Contains the main page for this parent folder.
+                                This page is specific to this route and should not be shared with other routes.
+
+            HomePage.css      # Contains the dedicated styles for this parent page.
+                                These styles are specific to this route and should not be shared with other pages.
+        
+
+    Hooks/                   # Custom React hooks for global use
+                                Examples:
+                                 - useAuth: handles authentication state and actions
+                                 - useFetch: reusable fetch hook for API calls
+                                 - useDebounce: debounces fast-changing values for performance
+
+
+    Contexts/                 # Custom React Contexts for global state management
+                               Examples:
+                                - AuthContext: provides authentication state and actions
+                                - UserContext: manages user-specific data across the app
+
+
+    MiddleWares/              # Custom middleware functions for the application
+                                Examples:
+                                 - PrivateRoute: protects routes that require authentication
+                                 - AdminRoute: restricts routes to admin users only
+                                 - Logger: logs actions or requests for debugging purposes
+ 
+
+    Layouts/                  # Reusable layout components for consistent app structure
+                                Examples:
+                                 - Header: top navigation bar across pages
+                                 - Footer: bottom section with links and copyright
+                                 - Sidebar: side navigation or menu
+                                 - MainLayout: wraps pages with common layout elements
+
+
+    App.jsx                   # root application component, router setup
+
+
+    main.jsx                 # app bootstrap and root render
+
+
+Testing and CI:
+
+- main                : Production branch – stable, deployed version
+- dev                 : Testing branch – for QA and feature testing
+- <feature / name >   : Feature/work branch – for individual tasks or features
+- <date>              : Daily/work-in-progress branch – tracks daily changes or experiments
+
+
+Build & Deployment notes:
+
+- Keep environment-specific config out of source (use .env).
+- Optimize images in assets/ and use SVGs for icons (or an icon system).
+- Ensure accessibility (a11y) on interactive components.
+
+Naming & conventions:
+
+- Files: PascalCase for all (file ,folder ,react components)
+- Exports: Prefer default export for pages and named exports for others.
+- Keep components < 200 LOC; split complex logic .
+
+Example component layout:
+
+Components/
+    CustomerCard/
+        CustomerCard.jsx
+        CustomerCard.test.jsx
+
+This structure is a starting point—adjust folder depth and tooling to match team preferences and app scale.

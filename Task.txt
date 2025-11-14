@@ -1,0 +1,13 @@
+Everyone Weekly Performance Check
+
+Date: <Start Date> – <End Date>
+
+| Task Description                    | Assigned To       | Status            
+
+| Implement login page                | Alice             | ☐ Not Started 
+| Setup Firebase authentication       | Bob               | ☐ In Progress 
+| Create PrivateRoute middleware      | Charlie           | ☐ Completed   
+| Design Header and Footer layouts    | Dana              | ☐ Not Started 
+| Implement property search feature   | Eve               | ☐ In Progress 
+
+
